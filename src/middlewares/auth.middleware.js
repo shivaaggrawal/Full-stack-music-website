@@ -11,7 +11,7 @@ async function authArtist(req, res, next) {
         if (decoded.role !== 'artist') {
             return res.status(403).json({ message: 'Forbidden: Only artists can access this route' });
         }
-        // req.user = decoded;
+        req.user = decoded;
         next();
     } catch (error) {
         console.error('Error verifying token:', error);
